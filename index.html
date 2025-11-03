@@ -3,44 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yatzy Game Mockup</title>
-
-
+  <title>Yatzy - Single Player</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
-
-
   <link rel="stylesheet" href="game.css" />
 </head>
 <body>
   <div class="game-container">
-    <h1>Yatzy</h1>
+    <header>
+      <h1>Yatzy</h1>
+      <p id="status">Welcome! Click <strong>Roll Dice</strong> to start the round (3 rolls max).</p>
+    </header>
 
-    <!-- Game Split Screen -->
-<div class="split-screen">
-  <div class="left-side">
-    <h2>Dice</h2>
-    <div class="dice-container">
-      <div class="die">⚀</div>
-      <div class="die">⚁</div>
-      <div class="die">⚂</div>
-      <div class="die">⚃</div>
-      <div class="die">⚄</div>
-    </div>
-    <button class="roll-btn">Roll Dice</button>
+    
+    <section class="split-screen">
+      <!-- Left: Dice & Controls -->
+      <div class="left-side">
+        <h2>Dice</h2>
+        <div id="dice" class="dice-container" aria-live="polite">
+          <!-- Dice buttons-->
+        </div>
+
+        <div class="controls">
+          <button id="rollBtn" class="btn">Roll Dice (<span id="rollsLeft">3</span>)</button>
+          <button id="endTurnBtn" class="btn secondary">End Turn</button>
+          <button id="resetBtn" class="btn danger">Reset Game</button>
+        </div>
+
+        <div class="rounds">
+          <p>Round: <span id="roundNum">1</span> / 13</p>
+        </div>
+      </div>
+
+      <!-- Right: Scorecard -->
+      <div class="right-side">
+        <div class="scoreboard">
+          <h2>Scorecard</h2>
+          <table id="scoreTable">
+            <thead>
+              <tr><th>Category</th><th>Score</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <!-- Upper section -->
+              <tr class="section"><td colspan="3">Upper Section</td></tr>
+              <tr data-cat="ones"><td>Ones</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="twos"><td>Twos</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="threes"><td>Threes</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="fours"><td>Fours</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="fives"><td>Fives</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="sixes"><td>Sixes</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr class="bonus"><td>Upper Bonus (≥63)</td><td id="upperBonus">0</td><td></td></tr>
+
+              <!-- Lower section -->
+              <tr class="section"><td colspan="3">Lower Section</td></tr>
+              <tr data-cat="threeKind"><td>Three of a Kind</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="fourKind"><td>Four of a Kind</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="fullHouse"><td>Full House</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="smallStraight"><td>Small Straight</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="largeStraight"><td>Large Straight</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="chance"><td>Chance</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+              <tr data-cat="yatzy"><td>Yatzy (5 of a kind)</td><td class="score"></td><td><button class="scoreBtn">Score</button></td></tr>
+
+              <tr class="total">
+                <td>Total</td><td id="totalScore">0</td><td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small>Single-player Yatzy • HTML/CSS/JS • Built for coursework</small>
+    </footer>
   </div>
 
-  <div class="right-side">
-    <div class="scoreboard">
-      <h2>Scoreboard</h2>
-      <table>
-        <tr><th>Category</th><th>Score</th></tr>
-        <tr><td>Ones</td><td>0</td></tr>
-        <tr><td>Twos</td><td>0</td></tr>
-        <tr><td>Threes</td><td>0</td></tr>
-      </table>
-    </div>
-  </div>
-</div>
-  </div>
+  <script src="yatz.js"></script>
 </body>
 </html>
